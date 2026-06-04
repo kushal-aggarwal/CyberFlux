@@ -1,0 +1,716 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+@font-face{
+    font-family:"Minecraft";
+    src:url("./fonts/Minecraft.ttf");
+
+}
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:transparent;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+}
+
+.player{
+    width:380px;
+    height:550px;
+    padding:30px;
+    border-radius:35px;
+    background:url("./ui/bg.png");
+    background-position:center;
+    background-size:cover;
+    background-repeat:no-repeat;
+    box-shadow:0 0 30px rgba(0,0,0,0.5);
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.drag-area{
+    width:100%;
+    height:50px;
+    position:absolute;
+    top:0;
+    left:0;
+    -webkit-app-region:drag;
+}
+
+.volume-container{
+    position:absolute;
+    width:172px;
+    height:26px;
+    z-index:999;
+    -webkit-app-region:no-drag;
+    top:8px;
+    left:16px;
+    display:flex;
+    align-items:center;
+    overflow:visible;
+}
+
+#volume-btn{
+    background-image:url("./ui/volume-non-zero-btn.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    border:none;
+    background-color:transparent;
+    width:32px;
+    height:32px;
+    cursor:pointer;
+    position:relative;
+    filter: brightness(1.15);
+    border-radius:50%;
+    box-shadow:
+        0 0 8px rgba(90, 65, 170, 0.6);
+    transition:
+        filter 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+    z-index:1000;
+}
+
+#volume-btn:hover{
+    transform:scale(1.08);
+    filter:brightness(1.3);
+
+    box-shadow:
+        0 0 10px rgba(90,65,170,0.75);
+}
+
+.volume-slider-container{
+    position:absolute;
+    left:20px;
+    top:50%;
+    transform:translateY(-50%);
+    width:0;
+    height:26px;
+    opacity:0;
+    overflow: hidden;
+    transition: width 0.3s ease, opacity 0.3s ease;
+    pointer-events:none;
+    z-index:0;
+}
+
+.volume-slider-container.volume-open{
+    width:140px;
+    opacity:1;
+    pointer-events:auto;
+}
+
+.volume-slider-container::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:0px;
+    transform:translateY(-50%);
+    width:100%;
+    height:26px;
+    background:
+    url("./ui/volume-slider-bg.png");
+    opacity: 0.3;
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    z-index:0;
+}
+
+#volume-fill{
+    position:absolute;
+    top:50%;
+    left:-14px;
+    transform:translateY(-50%);
+    width:120px;
+    height:14px;
+    background:
+    url("./ui/volume-slider.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:left center;
+    pointer-events:none;
+    z-index:1;
+}
+
+#volume-thumb{
+    position:absolute;
+    top:50%;
+    left:100%;
+    transform:translate(-50%, -50%);
+    width:20px;
+    height:20px;
+    background:
+    url("./ui/volume-thumb.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    pointer-events:none;
+    z-index:2;
+}
+
+#volume-slider{
+    -webkit-appearance:none;
+    appearance:none;
+    position:absolute;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    width:100%;
+    height:26px;
+    background:transparent;
+    cursor:pointer;
+    z-index:10;
+}
+
+#volume-slider::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:0;
+    height:0;
+    opacity:0;
+}
+
+.window-controls{
+    position:absolute;
+    top:15px;
+    right:15px;
+    display:flex;
+    gap:12px;
+    z-index:1000;
+    -webkit-app-region:no-drag;
+}
+
+.window-controls button{
+    width:16px;
+    height:16px;
+    border:none;
+    background-color:transparent;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+    cursor:pointer;
+    opacity:0.7;
+    transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.window-controls button:hover{
+    transform:scale(1.15);
+    opacity:1;
+}
+
+#minimize{
+    background-image:url("./ui/minimize.png");
+}
+
+#close{
+    background-image:url("./ui/close.png");
+}
+
+#top-section{
+    margin-top: 8px;
+    position:relative;
+    width:316px;
+    height:316px;
+    background: rgba(255,255,255,0.08);
+    overflow: hidden;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    box-shadow:
+        inset 0 0 0px rgba(255,255,255,0.05),
+        0 0 0px rgba(255,255,255,0.15);
+        border-radius: 20px;
+}
+
+#song-image-current,
+#song-image-next{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border-radius:18px;
+    object-fit:cover;
+    pointer-events:none;
+    transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+#song-image-current{
+    z-index:1;
+    transform:translateX(0%);
+    opacity:1;
+}
+
+#song-image-next{
+    z-index:2;
+    transform:translateX(100%);
+    opacity:0;
+}
+
+#player-screen.player-hidden-left{
+    transform:translateX(-100%);
+    opacity:0;
+}
+
+#song-list-screen.song-list-visible{
+    transform:translateX(0%);
+    opacity:1;
+}
+
+#player-screen,
+#song-list-screen{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+
+    transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.35s ease;
+}
+
+#player-screen{
+    transform:translateX(0%);
+    opacity:1;
+}
+
+#song-list-screen{
+    transform:translateX(100%);
+    opacity:0;
+}
+
+.player-hidden-left{
+    transform:translateX(-100%);
+    opacity:0;
+}
+
+.song-list-visible{
+    transform:translateX(0%);
+    opacity:1;
+}
+
+#song-list-screen{
+    background:#9872dd93;
+    border-radius:18px;
+    padding:15px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.25);
+}
+
+#back-to-player{
+    position:absolute;
+    top:6px;
+    right:14px;
+    width:36px;
+    height:22px;
+    border:none;
+    background:
+    url("./ui/back-menu.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:transparent;
+    cursor:pointer;
+    z-index:20;
+}
+
+.search-section{
+    position: relative;
+    display:flex;
+    align-items:center;
+    margin-top:20px;
+    margin-bottom:10px;
+}
+
+.search-icon{
+    background-image: url("./ui/search-icon.png");
+    position: absolute;
+    width:22px;
+    height: 22px;
+    margin-left:10px;
+    z-index: 1000;
+}
+
+#song-search{
+    flex:1;
+    width:100%;
+    height:32px;
+    border:none;
+    outline:none;
+    padding-left:36px;
+    padding-right:45px;
+    border-radius:30px;
+    background:rgba(255, 255, 255, 0.7);
+    color:black;
+    font-size:20px;
+    opacity:50%;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#song-search:focus{
+    box-shadow:
+        0 0 6px rgb(255, 255, 255);
+}
+
+#song-search::placeholder{
+    font-style: italic;
+}
+
+#clear-search{
+    position:absolute;
+    top:50%;
+    right:10px;
+    transform:translateY(-50%);
+    width:24px;
+    height:24px;
+    border:none;
+    background:url("./ui/clear-search.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    background-color:transparent;
+    cursor:pointer;
+}
+
+#song-list{
+    height:calc(100% - 50px);
+    overflow-y:auto;
+}
+
+#song-list::-webkit-scrollbar{
+    width:22px;
+}
+
+#song-list::-webkit-scrollbar-track{
+    background: url("./ui/scrollbar-track.png");
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+#song-list::-webkit-scrollbar-thumb{
+    background: url("./ui/scrollbar-thumb.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+}
+
+#song-list::-webkit-scrollbar-button{
+    display:none;
+}
+
+.song-container{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:90%;
+    height:32px;
+    border-radius:30px;
+    cursor:pointer;
+    background:#7B61C6;
+    margin-bottom:4px;
+    transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.song-container:hover{
+    background:#8a6ad6;
+}
+
+.song-row-image{
+    width: 24px;
+    height:24px;
+    border-radius:5px;
+    object-fit:cover;
+    margin-left:14px;
+    flex-shrink:0;
+}
+
+.song-row-title{
+    flex:1;
+    text-align:left;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.song-row-duration{
+    margin-right: 10px;
+    margin-top: 3px;
+    font-family: "Minecraft";
+    letter-spacing: 1px;
+}
+
+.active-song{
+    background: rgba(188,131,255,0.35);
+    border: 2px solid rgba(255,255,255,0.5);
+    box-shadow: 0 0 15px rgba(188,131,255,0.8);
+}
+
+#bottom-section{
+    position:relative;
+}
+
+#song-title{
+    left:0px;
+    top:0px;
+    width:calc(100% - 100px);
+    font-weight: normal;
+    font-family:"Minecraft";
+    font-size:30px;
+    border:none;
+    background:transparent;
+    color:white;
+    margin-top:12px;
+    margin-bottom:4px;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+#menu-btn{
+    position:absolute;
+    right:0px;
+    top:0px;
+    font-family:"Minecraft";
+    font-size:30px;
+    border:none;
+    background:transparent;
+    color:white;
+    cursor:pointer;
+}
+
+#menu-btn:hover{
+    transform:scale(1.12);
+}
+
+#menu-btn:active{
+    transform:scale(0.95);
+}
+
+.time-display{
+    position: relative;
+    height: 20px;
+}
+
+#current-time {
+    position: absolute;
+    left: 0px;
+    font-family: "Minecraft";
+    font-size: 20px;
+}
+
+#total-time {
+    position: absolute;
+    right: 0px;
+    font-family: "Minecraft";
+    font-size: 20px;
+}
+
+.progress-container{
+    position:relative;
+    width:100%;
+    height:22px;
+    margin-bottom:0px;
+}
+
+.progress-container::before{
+    content:"";
+    position:absolute;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    width:100%;
+    height:14px;
+    background:
+    url("./ui/slider-empty.png");
+    border-radius: 20px;
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:center;
+    z-index:1;
+}
+
+#progress-fill{
+    position:absolute;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    width:0%;
+    height:14px;
+    background:
+    url("./ui/slider-fill.png");
+    border-radius: 20px;
+    background-size:100% 100%;
+    background-repeat:no-repeat;
+    background-position:left center;
+    pointer-events:none;
+    z-index:2;
+}
+
+#progress-thumb{
+    position:absolute;
+    top:50%;
+    left:0%;
+    transform:translate(-50%, -50%);
+    width:28px;
+    height:28px;
+    background:
+    url("./ui/slider-thumb.png");
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-position:center;
+    pointer-events:none;
+    z-index:5;
+}
+
+.progress-container:hover #progress-thumb{
+    transform:
+        translate(-50%, -50%)
+        scale(1.12);
+}
+
+#progress-bar{
+    -webkit-appearance:none;
+    appearance:none;
+    position:absolute;
+    top:50%;
+    left:0;
+    transform:translateY(-50%);
+    width:100%;
+    height:28px;
+    background:transparent;
+    cursor:pointer;
+    z-index:10;
+}
+
+#progress-bar::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    appearance:none;
+    width:0;
+    height:0;
+    opacity:0;
+}
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    column-gap:24px;
+    margin-top:0px;
+    margin-bottom:0px;
+}
+
+.controls button{
+    -webkit-app-region:no-drag;
+    width:66px;
+    height:66px;
+    border:none;
+    background-color:transparent;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+    cursor:pointer;
+    opacity:0.9;
+    transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.controls button:hover{
+    transform:scale(1.12);
+    opacity:1;
+}
+
+.controls button:active{
+    transform:scale(0.95);
+}
+
+#prev-btn{
+    background-image:url("./ui/back.png");
+}
+
+#play-pause-btn{
+    background-image:url("./ui/play.png");
+}
+
+#next-btn{
+    background-image:url("./ui/next.png");
+}
+
+.lowest-random{
+    height: 36px;
+    position: relative;
+    justify-content:center;
+    align-items:center;
+    column-gap:25px;
+    margin-top:0px;
+}
+
+.lowest-random button{
+    -webkit-app-region:no-drag;
+    width:48px;
+    height:48px;
+    border:none;
+    background-color:transparent;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+    cursor:pointer;
+    opacity:0.9;
+    transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.lowest-random button:hover{
+    transform:scale(1.12);
+    opacity:1;
+}
+
+.lowest-random button:active{
+    transform:scale(0.95);
+}
+
+#shuffle-btn {
+    position: absolute;
+    left:0px;
+    bottom: 0px;
+    background-image: url("./ui/shuffle-btn.png");
+}
+
+.shuffle-active{
+    filter: brightness(1.5);
+    border-radius:50%;
+    box-shadow:
+        0 0 10px rgba(90, 65, 170, 0.75);
+}
+
+#repeat-btn {
+    position: absolute;
+    right:0px;
+    bottom: 0px;
+    background-image: url("./ui/repeat-btn.png");
+}
+
+.repeat-active{
+    filter: brightness(1.5);
+    border-radius:50%;
+    box-shadow:
+        0 0 10px rgba(90, 65, 170, 0.75);
+}
+
+button:focus{
+    outline:none;
+    box-shadow:none;
+}

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Music Player</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="player">
+    <div class="drag-area">
+    </div>
+
+    <div class="volume-container">
+        <button id="volume-btn"></button>
+        <div class="volume-slider-container">
+        <div id="volume-fill">
+        </div>
+        <div id="volume-thumb">
+        </div>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="1">
+        </div>
+    </div>
+
+    <div class="window-controls">
+        <button id="minimize"></button>
+        <button id="close"></button>
+    </div>
+
+    <div id="top-section">
+        <div id="player-screen">
+            <img id="song-image-current">
+            <img id="song-image-next">
+        </div>
+
+        <div id="song-list-screen">
+            <button id="back-to-player"></button>
+            
+            <div class="search-section">
+                <img class="search-icon" src="./ui/search-icon.png">
+                <input type="text" id="song-search" placeholder="search a song">
+                <button id="clear-search"></button>
+            </div>
+
+            <div id="song-list">
+            </div>
+        </div>
+    </div>
+    
+    <div id="bottom-section">
+        <h1 id="song-title"> Song Title </h1>
+        <audio id="audio-player"> <source id="audio-source" src="songs/song1.mp3" type="audio/mp3"> </audio>
+        
+        <button id="menu-btn">MENU</button>
+
+        <div class="time-display">
+            <span id="current-time">0:00</span>
+            <span id="total-time">0:00</span>
+        </div>
+
+        <div class="progress-container">
+            <div id="progress-fill"></div>
+            <div id="progress-thumb"></div>
+            <input type="range" id="progress-bar" value="0">
+        </div>
+
+        <div class="controls">
+            <button id="prev-btn"></button>
+            <button id="play-pause-btn"></button>
+            <button id="next-btn"></button>
+        </div>
+        
+        <div class="lowest-random">
+        <button id="shuffle-btn"></button>
+        <button id="repeat-btn"></button>
+        </div>
+    </div>
+</div>
+
+<script src="renderer.js"></script>
+
+</body>
+
+</html>
