@@ -86,11 +86,11 @@ This will launch CyberFlux as a desktop application powered by Electron.
 
 ### Player View
 
-*Add screenshot here*
+![Player View](images/1.png)
 
 ### Song Library View
 
-*Add screenshot here*
+![Song Library View](images/2.png)
 
 ## Future Plans (V2)
 
